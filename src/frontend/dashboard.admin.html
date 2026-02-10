@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Panel Admin - Alojamiento Premium</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">Alojamiento Premium</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1>¡Bienvenido Rusbell Stiven!</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <div class="carousel-box">
+                <h1>Reservas (Administrador)</h1>
+                <label>Desde <input id="from" type="date" /></label>
+                <label>Hasta <input id="to" type="date" /></label>
+                <button id="filter-btn">Filtrar</button>
+                <button id="refresh-btn" title="Actualizar ahora">Actualizar</button>
+            </div>
+        </section>
+        <section id="reservas-actualizadas">
+            <div class="carousel-box">
+                <div class="reservas-meta" id="reservas-meta">Última actualización: —</div>        
+            </div>
+        </section>
+        <section id="reservas-list">
+            <div class="carousel-box">
+                <div id="reservas-container"> 
+                    <p>Cargando reservas...</p> 
+                </div>       
+            </div>
+        </section>
+    </main>
+  
+  <!-- Barra de notificación -->
+    <div class="carousel-box">
+        <div id="notify" class="notify-bar">Nueva(s) reserva(s) recibida(s)</div>
+    </div>
+
+    <footer>
+        <p>© 2025 Alojamiento Premium</p>
+    </footer>
+
+  <!-- Scripts separados -->
+  <script src="js/dashboard.admin.js" defer></script>
+</body>
+</html>

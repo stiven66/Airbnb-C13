@@ -1,0 +1,414 @@
+/* Importar tipografía moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* General */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #F3F4F6; /* gris claro */
+  color: #1F2937; /* gris oscuro */
+}
+h2 {
+  text-align: center;
+  margin-top: 40px;
+  font-weight: 600;
+}
+
+/* BARRA_NAVEGACION flotante con bordes redondeados */
+.navbar {
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 3rem; /* más ancha */
+  background: url("../assets/metrocable.jpg") center/cover no-repeat; /* teal sólido */
+  border-radius: 16px; /* bordes redondeados */
+  box-shadow: 0 1px 54px rgb(177, 3, 251); /* sombra flotante */
+  position: sticky;
+  top: 1rem; /* separada del borde superior para dar efecto flotante */
+  margin: 0 auto; /* espacio lateral para que no pegue a los bordes */
+  z-index: 1000;
+}
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #fff;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-links li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.2s;
+}
+.nav-links li a:hover {
+  color: #F97316; /* naranja vibrante */
+  transform: translateY(-2px); /* pequeño efecto de elevación */
+}
+
+/* Carrusel de atracciones */
+.carousel-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.carousel-container img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  scroll-snap-align: center;
+}
+.carousel-container img:hover {
+  transform: scale(1.02);
+}
+.atraccion-slide {
+  min-width: 100%;
+  flex-shrink: 0;
+}
+.atraccion-slide h3 {
+    color: #0D9488; /* teal */
+    margin: 0.5rem 0; 
+    font-size: 1.3em; 
+}
+.atraccion-slide p { 
+    color: #1F2937; /* gris oscuro */ 
+    font-size: 0.95em; 
+    text-align: center; 
+}
+
+
+
+/* SECCION_Información */
+.info {
+  padding: 2rem;
+  text-align: center;
+}
+.servicios {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+/* SECCION_Promociones */
+.promociones {
+  background-color: #F3F4F6; /* gris claro */
+  padding: 2rem;
+}
+.promo-cards {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(13,148,136,0.25); /* sombra teal */
+}
+
+/* SECCION_Ubicación */
+.ubicacion {
+  padding: 2rem;
+  text-align: center;
+}
+
+/* SECCION_Testimonios */
+.testimonios {
+  background-color: #fff;
+  padding: 2rem;
+  text-align: center;
+}
+.testimonio {
+  margin-bottom: 1rem;
+}
+
+/* Footer_PIE_DE_PAGINA */
+footer {
+  background: linear-gradient(90deg, #0D9488, #065F46); /* verde esmeralda → verde profundo */
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+.footer-content {
+  margin-bottom: 1rem;
+}
+.social a {
+  color: white;
+  margin: 0 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.social a:hover {
+  color: #F97316; /* naranja */
+}
+
+/* Botones */
+button {
+  font-weight: 600;
+  transition: transform 0.2s, filter .12s ease;
+  background: linear-gradient(90deg, #F97316, #FACC15); /* naranja → dorado */
+  border: none;
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  transform: scale(1.05);
+  filter: brightness(.98);
+}
+
+/* Auth Pages */
+.auth-container {
+  background-color: white;
+  padding: 4rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  margin: 8rem auto;
+  max-width: 420px;
+}
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.auth-container input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.auth-container button {
+  padding: 0.7rem;
+}
+
+/* Reservas */
+.reservas {
+  padding: 2rem;
+}
+.reserva-card {
+  background-color: white;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.reserva-item {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+.reserva-card button {
+  margin-top: 0.5rem;
+}
+
+/* Panel */
+.panel-seccion {
+  max-width: 600px;
+  margin: 2rem auto;
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Atracciones Turísticas */
+.atracciones, .carousel {
+  padding: 40px 20px;
+  background-color: #F3F4F6;
+  text-align: center;
+}
+h2 {
+  margin-bottom: 30px;
+  font-size: 2em;
+  color: #1F2937;
+}
+
+/* Viewport: marco que recorta */
+.carousel-viewport {
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  height: 550px;
+  position: relative;
+}
+
+/* Track: banda que se mueve */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+/* Slide: ocupa exactamente el ancho del viewport */
+.atraccion-slide {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  /* Si quieres padding visual, usa un wrapper interno:
+     .slide-content { padding: 20px; } */
+  padding: 20px; /* puedes dejarlo si mantienes box-sizing */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Imagen dentro del slide */
+.atraccion-slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+/* Títulos y textos */
+.atraccion-slide h3 {
+  color: #0D9488;
+  margin: 0.5rem 0;
+  font-size: 1.3em;
+}
+.atraccion-slide p {
+  color: #1F2937;
+  font-size: 0.95em;
+  text-align: center;
+}
+.atraccion-slide h3 {
+  color: #0D9488; /* teal */
+  margin: 10px 0;
+  font-size: 1.3em;
+}
+.atraccion-slide p {
+  color: #7f8c8d;
+  font-size: 0.95em;
+}
+.carousel-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.prev-btn, .next-btn {
+  background-color: #F97316; /* naranja */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.2em;
+  transition: background-color 0.3s;
+}
+.prev-btn:hover, .next-btn:hover {
+  background-color: #C2410C; /* naranja oscuro */
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .carousel-container img { height: 180px; object-fit: cover; }
+  .auth-container { margin: 1.5rem 0.75rem; padding: 1rem; }
+}
+@media (max-width: 480px) {
+  .carousel-container img { height: 160px; }
+  .auth-container { padding: 0.9rem; margin-top: 3rem; margin-bottom: 3rem; }
+}
+
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  /* background: url("assets/hero.jpg") center/cover no-repeat; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13,148,136,0.8), rgba(0,0,0,0.4));
+}
+.hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 800px;
+  padding: 2rem;
+  z-index: 1;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.btn-cta {
+  background: linear-gradient(90deg, #F97316, #FACC15);
+  color: #fff;
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s;
+}
+.btn-cta:hover {
+  transform: scale(1.05);
+}
+.slide { 
+    flex: 0 0 100%; 
+    box-sizing: border-box; 
+} 
+.slide img { 
+    width: 100%; 
+    height: 400px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+}
+.carousel-box {
+  background-color: #fff;          /* fondo blanco para la caja */
+  border-radius: 12px;             /* bordes redondeados */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* sombra flotante */
+  padding: 2rem;                   /* espacio interno */
+  max-width: 950px;                /* ancho máximo */
+  min-height: 400px;
+  margin: 2rem auto;               /* centrado con margen */
+  box-sizing: border-box; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel-box:hover { 
+    transform: translateY(-8px); /* se eleva un poco */ 
+    box-shadow: 0 1px 54px rgb(177, 3, 251); /* sombra más intensa con tono teal */ 
+}
+
+.whatsapp-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  color: #25D366; /* color oficial de WhatsApp */
+}
+.whatsapp-btn:hover {
+  color: #128C7E;
+}
