@@ -29,6 +29,6 @@ import { ConfigModule } from '@nestjs/config';
     }),
     UsersModule, ReservasModule, AuthModule,
   ],
-  providers: [JwtStrategy],
+  providers: [],
 })
 export class AppModule {}

@@ -12,6 +12,7 @@ export class ReservasService {
     @InjectRepository(Users) private usersRepo: Repository<Users>,
   ) {}
 
+  //Cada usuario logiado puede generar su propia reserva
   async crear(data: { tipo: string; fechaInicio: string; fechaFin: string }, userId: number) {
     const usuario = await this.usersRepo.findOne({ where: { id: userId } });
     if (!usuario) {
@@ -27,7 +28,7 @@ export class ReservasService {
 
     await this.reservasRepo.save(reserva);
 
-    // 🔹 Notificar al administrador 
+    // Notificar al administrador 
     await this.mailService.enviarReservaNotificacion(
         'admin@tuempresa.com', // correo del admin 
         reserva, 
@@ -36,6 +37,7 @@ export class ReservasService {
     return { success: true, reserva };
   }
 
+  //Cada usuario puede ver todas sus reservas al logiarse
   async listarPorUsuario(userId: number) {
     return this.reservasRepo.find({
         where: { usuario: { id: userId } }, 
@@ -43,7 +45,7 @@ export class ReservasService {
     });
   }
 
-
+  // Solo Admin(Rusbell puede ver todas las reservas)
   async listarTodas(filters?: { from?: string; to?: string }) {
     const query = this.reservasRepo.createQueryBuilder('reserva')
     .leftJoinAndSelect('reserva.usuario', 'usuario');
@@ -58,9 +60,19 @@ export class ReservasService {
     return query.getMany();
   }
 
+  //Solo ADMIN puede eliminar cualquier reserva.
   async eliminar(id: number) {
     return this.reservasRepo.delete(id);
   }
+
+  // Función para obtener reservas de un usuario específico
+  async getReservasUsuario(userId: number) {
+    return await this.reservasRepo.find({
+      where: { usuario: { id: userId } },
+      relations: ['usuario'],
+    });
+  }
+
 
 
 }

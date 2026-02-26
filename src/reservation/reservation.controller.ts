@@ -8,12 +8,14 @@ import { Roles } from '../auth/roles.decorator';
 export class ReservasController {
   constructor(private readonly reservasService: ReservasService) {}
 
+  //Cada usuario logiado puede generar su propia reserva
   @UseGuards(JwtAuthGuard)
   @Post('crear')
   async crearReserva(@Body() body: { tipo: string; fechaInicio: string; fechaFin: string }, @Req() req) {
     return this.reservasService.crear(body, req.user.userId);
   }
 
+  //Cada usuario puede ver todas sus reservas al logiarse
   @UseGuards(JwtAuthGuard)
   @Get('mis-reservas')
   async misReservas(@Req() req) {
@@ -28,6 +30,7 @@ export class ReservasController {
     return this.reservasService.listarTodas({ from, to });
   }
 
+  //Solo ADMIN puede eliminar cualquier reserva.
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Delete(':id')

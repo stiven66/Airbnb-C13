@@ -31,3 +31,22 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     alert("Error al conectar con el servidor");
   }
 });
+
+document.getElementById("googleLogin").addEventListener("click", () => {
+  // Redirige al backend para iniciar login con Google
+  window.location.href = "http://localhost:3000/auth/google";
+});
+
+// 📥 Capturar token si backend redirige con ?token=XYZ&rol=ROL 
+const urlParams = new URLSearchParams(window.location.search); 
+const token = urlParams.get("token"); 
+const rol = urlParams.get("rol"); 
+if (token) { 
+  localStorage.setItem("token", token); 
+  console.log("Token guardado desde Google:", token); 
+  if (rol === "ADMIN") { 
+    window.location.href = "dashboard.admin.html"; 
+  } else { 
+    window.location.href = "dashboard.user.html"; 
+  } 
+}

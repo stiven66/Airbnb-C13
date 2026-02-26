@@ -6,7 +6,7 @@ async function bootstrap() {
 
   // ✅ habilitar CORS para cualquier origen
   app.enableCors({
-    origin: '*', // permite cualquier origen (puedes restringirlo luego)
+    origin: '*', // permite cualquier origen
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
